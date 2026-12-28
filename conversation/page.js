@@ -321,8 +321,26 @@ function speak(l) {
   $('want').innerHTML = T.want.map((w, i) => `<option value="${i}">${w[0]}</option>`).join('');
   $('whom').innerHTML = T.whom.map((w, i) => `<option value="${i}">${w}</option>`).join('');
   $('want').value = a; $('whom').value = b;
+  if (typeof syncBilanBanner === 'function') syncBilanBanner();
   plan();
 }
+let bilanNote = '', bilanScore = '';
+try {
+  bilanNote = sessionStorage.getItem('rdv-note') || '';
+  bilanScore = sessionStorage.getItem('rdv-score') || '';
+  if (bilanNote) {
+    $('f-notes').value = bilanNote;
+    sessionStorage.removeItem('rdv-note');
+    sessionStorage.removeItem('rdv-score');
+  }
+} catch {}
+function syncBilanBanner() {
+  const el = $('bnote-attached');
+  if (!el || !bilanNote) return;
+  el.textContent = T.bilanAttached.replace('{s}', bilanScore || '4');
+  el.hidden = false;
+}
+
 speak(lang);
 
 $('lang').addEventListener('click', e => {
@@ -349,11 +367,14 @@ $('cols').addEventListener('click', e => {
   if (b) { $('want').value = 0; $('whom').value = b.dataset.i; plan(); go($('rdv')); }
 });
 
-// le bilan fait dans un case study arrive dans le champ « contexte » du rendez-vous
-try { const n = sessionStorage.getItem('rdv-note'); if (n) { $('f-notes').value = n; sessionStorage.removeItem('rdv-note'); } } catch {}
-
 window.claude?.hot?.snapshot?.(() => ({ a: $('want').value, b: $('whom').value, l: lang }));
-const boot = d => { if (d?.l && d.l !== lang) speak(d.l); $('want').value = d?.a ?? 1; $('whom').value = d?.b ?? 1; plan(); };
+const boot = d => {
+  if (d?.l && d.l !== lang) speak(d.l);
+  $('want').value = d?.a ?? (bilanNote ? 2 : 1);
+  $('whom').value = d?.b ?? 1;
+  syncBilanBanner();
+  plan();
+};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
 
 /* ---------- scène ---------- */

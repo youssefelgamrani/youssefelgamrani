@@ -76,6 +76,7 @@ root.TEXTS = {
     okDesc: 'J’ai bien reçu votre créneau et vos coordonnées. Je vous confirme le lien de visio très vite par email ou téléphone.',
     okIcs: 'Ajouter à mon agenda (.ics)',
     okAgain: 'Choisir un autre créneau',
+    bilanAttached: '✓ Votre bilan ({s}) est déjà joint à la demande',
     ai: 'IA', q: 'Où en est-on dans l’automatisation de nos process\u00a0?', ex: 'Conversation d’exemple',
     // les mots entre [k:…], [j:…] et [g:…] prennent la couleur de leur source
     ans: 'Trois tâches se font encore à la main\u00a0: [k:relances], [j:devis], [g:factures]',
@@ -158,6 +159,7 @@ root.TEXTS = {
     okDesc: 'I received your slot and contact details. I will send you the meeting link shortly by email or phone.',
     okIcs: 'Add to calendar (.ics)',
     okAgain: 'Pick another slot',
+    bilanAttached: '✓ Your assessment ({s}) is already attached',
     ai: 'AI', q: 'How far along are we in automating our processes?', ex: 'Example conversation',
     ans: 'Three tasks are still done by hand: [k:follow-ups], [j:quotes], [g:invoices]',
     ask: 'Shall I prepare this week’s follow-ups?',

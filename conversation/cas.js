@@ -3,10 +3,18 @@
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
 const secs = [...document.querySelectorAll('[data-bar]')], bar = document.getElementById('top');
 
-// l'en-tête prend la couleur de la partie visible
+// l'en-tête prend la couleur de la partie visible + barre de progression
+const prog = document.getElementById('prog');
 const tint = () => {
-  const s = secs.findLast(e => e.getBoundingClientRect().top <= 80) || secs[0], c = getComputedStyle(s);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 24;
+  const contentSecs = secs.filter(e => e.tagName !== 'FOOTER');
+  const s = (atEnd ? contentSecs.at(-1) : secs.findLast(e => e.getBoundingClientRect().top <= 80)) || secs[0];
+  const c = getComputedStyle(s);
   bar.style.setProperty('--hd', c.backgroundColor); bar.style.setProperty('--fg', c.color);
+  if (prog) {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    prog.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max)).toFixed(4)})`;
+  }
 };
 addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint();
 
@@ -48,7 +56,12 @@ const play = {
     const b = [...el.querySelectorAll('.a')];
     b.forEach((x, k) => x.addEventListener('click', () => {
       if (el.dataset.done) return; el.dataset.done = 1;
-      b.forEach((y, j) => { y.classList.add(j === d.wrong ? 'ko' : 'ok'); y.classList.toggle('pick', j === k); y.querySelector('em').textContent = d.tags[+(j !== d.wrong)]; y.setAttribute('aria-disabled', true); });
+      b.forEach((y, j) => {
+        y.classList.add(j === d.wrong ? 'ko' : 'ok');
+        y.classList.toggle('pick', j === k);
+        y.querySelector('em').textContent = (j === k && d.pickTag ? d.pickTag : '') + d.tags[+(j !== d.wrong)];
+        y.setAttribute('aria-disabled', true);
+      });
       const v = el.querySelector('.verdict'); v.innerHTML = '<b></b><span></span>'; v.firstChild.textContent = k === d.wrong ? d.found : d.missed; v.lastChild.textContent = d.then;
       const p = el.querySelector('.proof'); p.hidden = false; p.tabIndex = -1; p.focus({ preventScroll: true });
     }));
@@ -76,7 +89,13 @@ const play = {
       el.querySelector('.ring b').textContent = n; el.querySelector('.say-now').textContent = d.say[n];
     }));
     // le bilan suit le visiteur jusqu'au formulaire de rendez-vous, où il peut le relire et l'effacer
-    cta.addEventListener('click', () => { const h = c.filter(on).map(b => b.textContent.trim()); try { sessionStorage.setItem('rdv-note', d.note + (h.join(', ') || d.nothing) + '.'); } catch {} });
+    cta.addEventListener('click', () => {
+      const h = c.filter(on).map(b => b.textContent.trim());
+      try {
+        sessionStorage.setItem('rdv-note', d.note + (h.join(', ') || d.nothing) + '.');
+        sessionStorage.setItem('rdv-score', `${h.length}/4`);
+      } catch {}
+    });
   }
 };
 document.querySelectorAll('.bloc').forEach(s => { const d = window.CAS.blocs[s.dataset.i]; play[d?.type]?.(s, d); });

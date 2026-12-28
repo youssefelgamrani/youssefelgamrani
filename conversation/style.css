@@ -191,6 +191,8 @@ mark span{border-radius:.25em;padding:.02em .14em;margin:0 -.06em;transition:bac
 #plan{font-size:clamp(20px,1.7vw,25px);line-height:1.35;max-width:24em;margin-top:36px}
 .ask small{display:block;margin-top:18px;font-size:17px;font-weight:700;color:var(--sun)}
 .bcard{background:#fff;color:var(--ink);border-radius:26px;padding:28px;box-shadow:0 24px 60px rgba(21,17,74,.24)}
+.bnote-attached{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#E4F9F4;color:var(--ink);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.bnote-attached[hidden]{display:none}
 .bview[hidden]{display:none}
 .bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .bstep{font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--cream);color:var(--ink)}
