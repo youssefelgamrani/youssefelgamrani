@@ -3,6 +3,17 @@
   "outputDirectory": "site",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "youssefelgamrani.vercel.app"
+        }
+      ],
+      "destination": "https://www.youssefelgamrani.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/#former",
       "permanent": true
@@ -54,6 +65,15 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|svg|jpg|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     }

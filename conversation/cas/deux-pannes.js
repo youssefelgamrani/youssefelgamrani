@@ -1,0 +1,67 @@
+// Un case study = ce fichier + son dessin (.svg) + une ligne « cases » par langue dans textes.js.
+// Les blocs disponibles (coupure, quiz, leviers, bilan) sont dans ../blocs.js.
+module.exports = {
+  id: 'deux-pannes', date: '2026-12-28', about: ['AI agent', 'Large language model', 'Retrieval-augmented generation', 'Failover', 'AI hallucination'],
+  fr: {
+    slug: 'agent-ia-deux-pannes',
+    title: 'Un agent IA en production échoue de deux façons', seo: 'Agent IA en production : 2 pannes à prévoir',
+    desc: 'Il ne répond plus. Ou il répond à côté, avec assurance. Coupez un modèle, repérez la réponse fausse et activez les garde-fous vous-même.',
+    lead: 'Je développe un agent IA pour plusieurs équipes d’un grand groupe. Ces derniers mois, il a fallu traiter les deux cas.',
+    doors: [['Il ne répond plus.', 'Ça se voit.', ''], ['Il répond à côté, avec assurance.', 'Ça peut passer inaperçu.', 'C’est 30 jours.']],
+    blocs: [
+      { type: 'coupure', bg: 'sky', h: 'Il ne répond plus.', p: 'Si le modèle principal est indisponible, l’autre prend le relais.', tip: 'Coupez un modèle pour voir.',
+        team: 'Équipe', agent: 'Agent IA', on: 'Actif', off: 'Coupé', last: 'Les 24 dernières demandes', sim: 'Simulation', none: 'Sans réponse',
+        models: [['OpenAI', 'logo-chatgpt.svg', 'Principal'], ['Gemini', 'logo-gemini.svg', 'Secours']],
+        say: { 11: 'OpenAI répond. Gemini attend.', '01': 'OpenAI est coupé. Gemini a pris le relais.', 10: 'OpenAI répond, mais il n’y a plus de secours.', '00': 'Plus aucun modèle. L’équipe est bloquée.' } },
+      { type: 'quiz', bg: 'pink', h: 'Il répond à côté, avec assurance.', p: 'Une de ces deux réponses est fausse. Laquelle ?', q: 'Sous combien de jours un client peut-il annuler ?',
+        a: ['Un client peut annuler sous 30 jours.', 'Un client peut annuler sous 14 jours.'], wrong: 0, ex: 'Exemple fictif',
+        doc: ['Conditions de vente, article 4', 'Annulation possible sous 14 jours.'], tags: ['Fausse', 'Juste'],
+        found: 'Bien vu. Mais rien dans la réponse ne vous le disait.', missed: 'Raté, et c’est normal : les deux semblent aussi sûres.', then: 'Ici, un modèle de secours ne sert à rien.' },
+      { type: 'leviers', bg: 'cream', h: 'Trois leviers.', p: 'Activez-les un par un.', q: 'Sous combien de jours un client peut-il annuler ?', ai: 'IA',
+        l: [['Des sources fiables', 'RAG'], ['Des consignes retravaillées', 'Prompts système'], ['L’obligation de citer', 'Sources']],
+        // clé : sources, consignes, citation (1 = activé)
+        a: { '000': 'C’est 30 jours.', '001': ['C’est 30 jours.', 'Aucune source'], '010': 'Je n’ai pas de source fiable pour répondre.', '011': 'Je n’ai pas de source fiable pour répondre.', 100: 'C’est 14 jours.', 101: ['C’est 14 jours.', 'Conditions de vente, art. 4'], 110: 'C’est 14 jours.', 111: ['C’est 14 jours.', 'Conditions de vente, art. 4'] },
+        good: 'À sa place', bad: 'À côté', note: 'Chaque point est une réponse. C’est une illustration, pas une mesure.',
+        say: ['Il répond avec assurance, juste ou pas.', 'Le risque baisse.', 'Le risque baisse encore.', 'Le risque baisse. Il ne disparaît pas.'] },
+      { type: 'bilan', bg: 'cobalt', h: 'Et le jour où votre IA ne fonctionne plus correctement ?', p: 'C’est la question que je pose avant une mise en production. Cochez ce que vous avez déjà.',
+        l: ['Un second modèle prend le relais', 'Elle lit des sources fiables', 'Ses consignes ont été retravaillées', 'Elle cite ses sources'],
+        of: 'sur 4', say: ['Une démo, pas encore une production.', 'Un bon début. Il manque trois protections.', 'À mi-chemin.', 'Presque prête.', 'Vos bases sont là. Reste à les tester.'],
+        cta: 'En parler 30\u00a0min', free: 'Appel offert, sans engagement', note: 'Case study « deux pannes ». Déjà en place\u00a0: ', nothing: 'rien pour l’instant' },
+      // l'essentiel en texte : pour les lecteurs pressés, Google et les moteurs IA
+      { type: 'faq', bg: 'cream', h: 'L’essentiel', l: [
+        ['Que faire quand le modèle d’IA ne répond plus ?', 'Prévoir un fallback. Dans l’agent IA que je développe, si le modèle principal est indisponible, l’autre prend le relais, entre OpenAI et Gemini.'],
+        ['Pourquoi un fallback ne corrige-t-il pas une réponse fausse ?', 'Parce que le modèle répond, avec assurance. Rien ne signale la panne, donc rien ne déclenche le secours.'],
+        ['Comment réduire les réponses fausses d’un agent IA ?', 'Avec trois leviers : un RAG alimenté par des sources fiables, des prompts système retravaillés et l’obligation de citer les sources utilisées. Le risque baisse. Il ne disparaît pas.']] }
+    ]
+  },
+  en: {
+    slug: 'ai-agent-two-failures',
+    title: 'An AI agent in production fails in two ways', seo: 'AI agents in production: 2 failures to plan for',
+    desc: 'It stops answering. Or it gets it wrong, with confidence. Cut a model, spot the wrong answer and switch on the safeguards yourself.',
+    lead: 'I am building an AI agent for several teams at a large group. In recent months, both cases had to be dealt with.',
+    doors: [['It stops answering.', 'You can see it.', ''], ['It gets it wrong, with confidence.', 'It can go unnoticed.', 'It’s 30 days.']],
+    blocs: [
+      { type: 'coupure', bg: 'sky', h: 'It stops answering.', p: 'If the main model is unavailable, the other one takes over.', tip: 'Cut a model to see.',
+        team: 'Team', agent: 'AI agent', on: 'On', off: 'Cut', last: 'The last 24 requests', sim: 'Simulation', none: 'No answer',
+        models: [['OpenAI', 'logo-chatgpt.svg', 'Main'], ['Gemini', 'logo-gemini.svg', 'Backup']],
+        say: { 11: 'OpenAI answers. Gemini stands by.', '01': 'OpenAI is cut. Gemini has taken over.', 10: 'OpenAI answers, but there is no backup left.', '00': 'No model left. The team is stuck.' } },
+      { type: 'quiz', bg: 'pink', h: 'It gets it wrong, with confidence.', p: 'One of these two answers is wrong. Which one?', q: 'How many days does a customer have to cancel?',
+        a: ['A customer can cancel within 30 days.', 'A customer can cancel within 14 days.'], wrong: 0, ex: 'Fictional example',
+        doc: ['Terms of sale, article 4', 'Cancellation possible within 14 days.'], tags: ['Wrong', 'Right'],
+        found: 'Well spotted. But nothing in the answer told you so.', missed: 'Missed, and that’s normal: both sound just as sure.', then: 'Here, a backup model is no help.' },
+      { type: 'leviers', bg: 'cream', h: 'Three levers.', p: 'Switch them on one by one.', q: 'How many days does a customer have to cancel?', ai: 'AI',
+        l: [['Reliable sources', 'RAG'], ['Reworked instructions', 'System prompts'], ['Must cite its sources', 'Citations']],
+        a: { '000': 'It’s 30 days.', '001': ['It’s 30 days.', 'No source'], '010': 'I have no reliable source to answer that.', '011': 'I have no reliable source to answer that.', 100: 'It’s 14 days.', 101: ['It’s 14 days.', 'Terms of sale, art. 4'], 110: 'It’s 14 days.', 111: ['It’s 14 days.', 'Terms of sale, art. 4'] },
+        good: 'On target', bad: 'Off target', note: 'Each dot is an answer. This is an illustration, not a measurement.',
+        say: ['It answers with confidence, right or not.', 'The risk goes down.', 'The risk goes down further.', 'The risk goes down. It never disappears.'] },
+      { type: 'bilan', bg: 'cobalt', h: 'What happens the day your AI stops working properly?', p: 'That is the question I ask before going to production. Tick what you already have.',
+        l: ['A second model takes over', 'It reads reliable sources', 'Its instructions have been reworked', 'It cites its sources'],
+        of: 'out of 4', say: ['A demo, not yet production.', 'A good start. Three safeguards are missing.', 'Halfway there.', 'Almost ready.', 'The basics are there. Now test them.'],
+        cta: 'Talk it over, 30\u00a0min', free: 'Free call, no obligation', note: '“Two failures” case study. Already in place: ', nothing: 'nothing yet' },
+      { type: 'faq', bg: 'cream', h: 'In short', l: [
+        ['What should you do when the AI model stops answering?', 'Plan a fallback. In the AI agent I am building, if the main model is unavailable, the other one takes over, between OpenAI and Gemini.'],
+        ['Why doesn’t a fallback fix a wrong answer?', 'Because the model does answer, with confidence. Nothing signals the failure, so nothing triggers the backup.'],
+        ['How do you reduce wrong answers from an AI agent?', 'With three levers: RAG fed by reliable sources, reworked system prompts and the obligation to cite the sources used. The risk goes down. It never disappears.']] }
+    ]
+  }
+};

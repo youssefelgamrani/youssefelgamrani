@@ -302,6 +302,10 @@ function speak(l) {
     [...h.children].forEach((e, k) => { e.textContent = s[k]; });
     d.children[0].textContent = s[3]; d.children[1].textContent = s[4];
   });
+  $('cards').innerHTML = T.cases.slice(0, 3).map(c => window.caseCard(c, l)).join('');
+  document.querySelectorAll('[data-p]').forEach(e => { e.href = T.pages[e.dataset.p][0]; });
+  $('more').innerHTML = window.moreLinks(l);
+  $('all').href = window.CASES_URL(l); $('all').hidden = T.cases.length < 2;
   renderCal();
 
   T.cols.forEach((c, i) => {
@@ -345,6 +349,9 @@ $('cols').addEventListener('click', e => {
   if (b) { $('want').value = 0; $('whom').value = b.dataset.i; plan(); go($('rdv')); }
 });
 
+// le bilan fait dans un case study arrive dans le champ « contexte » du rendez-vous
+try { const n = sessionStorage.getItem('rdv-note'); if (n) { $('f-notes').value = n; sessionStorage.removeItem('rdv-note'); } } catch {}
+
 window.claude?.hot?.snapshot?.(() => ({ a: $('want').value, b: $('whom').value, l: lang }));
 const boot = d => { if (d?.l && d.l !== lang) speak(d.l); $('want').value = d?.a ?? 1; $('whom').value = d?.b ?? 1; plan(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
@@ -354,7 +361,7 @@ const clamp = t => Math.min(1, Math.max(0, t)), mix = (a, b, t) => a + (b - a) *
 const BG = [C.cobalt, ...STEPS.map(s => s.bg)];
 const stage = $('stage'), wipe = $('wipe'), talk = $('talk'), steps = [...document.querySelectorAll('.step')], txts = steps.map(s => s.firstElementChild);
 const items = [...talk.children].map(el => ({ el, k: el.dataset.k, h: 0, side: el.dataset.k === 'q' ? 1 : -1 }));
-const blocks = [$('moi'), $('former'), $('rdv')], hd = ['#FFB81C', C.cream, C.cobalt];
+const blocks = [$('moi'), $('cas'), $('former'), $('rdv')], hd = ['#FFB81C', C.blush, C.cream, C.cobalt];
 let raf = 0, last = 0, room = { top: 0, h: 1, x: 0, w: 1 }, t0 = 0, step = -1, spoke = false;
 const cur = { p: 0, mx: 0, my: 0 }, aim = { p: 0, mx: 0, my: 0 };
 
@@ -374,7 +381,7 @@ function read() {
   st.setProperty('--hd', b < 0 ? 'transparent' : hd[b]);
   $('top').dataset.b = b;
   if (b >= 0) dock.classList.remove('show');
-  st.setProperty('--fg', b === 2 || (b < 0 && p < .5) ? '#fff' : C.navy);
+  st.setProperty('--fg', b === 3 || (b < 0 && p < .5) ? '#fff' : C.navy);
   talk.style.setProperty('--fg', p < .5 ? '#fff' : C.navy);
 }
 

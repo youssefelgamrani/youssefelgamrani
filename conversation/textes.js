@@ -2,12 +2,12 @@
 (root => {
 root.TEXTS = {
   fr: {
-    title: 'Youssef El Gamrani — AI Engineer, AI Architect & Formateur IA à Casablanca',
-    desc: 'Je construis votre IA en production et je forme vos équipes. Agents IA reliés à vos données et à vos outils, ateliers pour dirigeants, équipes métier et développeurs. 30 minutes offertes.',
+    title: 'Youssef El Gamrani, AI Architect et formateur IA à Casablanca',
+    desc: 'Agents IA reliés à vos outils et formations IA en entreprise, à Casablanca. Par Youssef El Gamrani, AI Engineer et AI Architect. 30 minutes offertes.',
     skip: 'Aller au contenu',
-    a: 'Je construis votre IA.', b: 'Je forme vos équipes.', role: 'AI Engineer & AI Architect à Casablanca.',
+    a: 'Je construis votre IA.', b: 'Je forme vos équipes.', role: 'AI Engineer, AI Architect et formateur IA à Casablanca.',
     book: 'Réserver 30\u00a0min', how: 'Voir comment', nav: 'Navigation principale', dock: 'Étapes',
-    n1: 'Qui je suis', n2: 'Formations', n3: 'Réserver', other: 'EN', otherName: 'Read in English',
+    n1: 'Qui je suis', n4: 'Case studies', n2: 'Formations', n3: 'Réserver', other: 'EN', otherName: 'Read in English',
     scrollHint: 'Défilez pour voir comment ça marche',
     steps: [
       ['Données', '01 · RAG & Données', 'Vos données', 'Tout part de ce que votre entreprise sait déjà.'],
@@ -19,6 +19,7 @@ root.TEXTS = {
     ],
     cut: 'Couper ChatGPT', uncut: 'Rétablir ChatGPT',
     me: 'J’ai construit de grands systèmes. Maintenant, j’y branche l’IA.', alt: 'Portrait de Youssef El Gamrani, souriant, bras croisés',
+    bio: 'Je suis Youssef El Gamrani, AI Engineer et AI Architect à Casablanca. Je conçois des logiciels pour de grandes entreprises depuis 2016. Aujourd’hui, je construis des agents IA et je forme les équipes qui les utilisent.',
     langs: 'Je travaille en français, anglais et arabe.',
     // [année, entreprise, secteur, titre, ce que ça apporte]
     path: [
@@ -30,6 +31,14 @@ root.TEXTS = {
       ['Aujourd’hui', 'Agent IA en production', 'Grand groupe', 'Un agent IA que plusieurs équipes utilisent', 'Il retrouve l’information, répond et crée les tickets. Si un fournisseur tombe, un autre prend le relais.']
     ],
     gain: 'Pour vous\u00a0: un agent IA branché à vos vrais outils, pas une démo.',
+    // pages d'offre (contenu dans pages.js), liées depuis l'accueil et le pied de page
+    pages: [['/fr/formation-ia-entreprise/', 'Formation IA en entreprise'], ['/fr/agent-ia-entreprise/', 'Agent IA pour entreprise'], ['/fr/case-studies/', 'Case studies']],
+    trainMore: 'Les trois formations en détail', agentMore: 'Ce que fait un agent IA',
+    // une ligne par case study, le plus récent en premier : [dossier dans cas/, adresse de la page, titre, phrase]
+    cas: 'Des cas réels, à manipuler', casOpen: 'Ouvrir le cas', casAll: 'Tous les case studies',
+    cases: [
+      ['deux-pannes', 'agent-ia-deux-pannes', 'Un agent IA en production échoue de deux façons', 'Il ne répond plus. Ou il répond à côté, avec assurance.']
+    ],
     train: 'Un atelier pour chacun',
     trainSub: 'Construit sur vos propres cas, en français, anglais ou darija.',
     cols: [
@@ -78,12 +87,12 @@ root.TEXTS = {
     ok: 'Valider', no: 'Refuser'
   },
   en: {
-    title: 'Youssef El Gamrani — AI Engineer, AI Architect & AI Trainer in Casablanca',
-    desc: 'I build production AI systems and train your teams. AI agents connected to your data and your tools, hands-on workshops for leaders, business teams and developers. Free 30-minute call.',
+    title: 'Youssef El Gamrani, AI Architect & AI Trainer in Casablanca',
+    desc: 'AI agents connected to your tools and AI training for companies, from Casablanca. By Youssef El Gamrani, AI engineer and AI architect. Free 30-minute call.',
     skip: 'Skip to content',
-    a: 'I build your AI.', b: 'I train your teams.', role: 'AI Engineer & AI Architect in Casablanca.',
+    a: 'I build your AI.', b: 'I train your teams.', role: 'AI Engineer, AI Architect and AI Trainer in Casablanca.',
     book: 'Book 30\u00a0min', how: 'See how', nav: 'Main navigation', dock: 'Steps',
-    n1: 'About me', n2: 'Training', n3: 'Book', other: 'FR', otherName: 'Lire en français',
+    n1: 'About me', n4: 'Case studies', n2: 'Training', n3: 'Book', other: 'FR', otherName: 'Lire en français',
     scrollHint: 'Scroll to see how it works',
     steps: [
       ['Data', '01 · RAG & Data', 'Your data', 'It all starts with what your company already knows.'],
@@ -95,6 +104,7 @@ root.TEXTS = {
     ],
     cut: 'Cut ChatGPT', uncut: 'Restore ChatGPT',
     me: 'I built large systems. Now I plug AI into them.', alt: 'Portrait of Youssef El Gamrani, smiling, arms crossed',
+    bio: 'I am Youssef El Gamrani, an AI engineer and AI architect in Casablanca. I have been building software for large companies since 2016. Today I build AI agents and train the teams who use them.',
     langs: 'I work in French, English and Arabic.',
     path: [
       ['2016', 'TotalEnergies', 'Energy', 'Tenders and deliveries go digital', 'My first business apps, from what the teams needed to going live.'],
@@ -105,6 +115,12 @@ root.TEXTS = {
       ['Today', 'AI agent in production', 'Large group', 'An AI agent that several teams use', 'It finds information, answers and creates tickets. If one provider goes down, another takes over.']
     ],
     gain: 'For you: an AI agent plugged into your real tools, not a demo.',
+    pages: [['/ai-training/', 'AI training for companies'], ['/ai-agents/', 'AI agents for companies'], ['/case-studies/', 'Case studies']],
+    trainMore: 'The three workshops in detail', agentMore: 'What an AI agent does',
+    cas: 'Real cases you can play with', casOpen: 'Open the case', casAll: 'All case studies',
+    cases: [
+      ['deux-pannes', 'ai-agent-two-failures', 'An AI agent in production fails in two ways', 'It stops answering. Or it gets it wrong, with confidence.']
+    ],
     train: 'A workshop for everyone',
     trainSub: 'Built on your real cases, in English, French or Arabic.',
     cols: [
@@ -152,4 +168,7 @@ root.TEXTS = {
     ok: 'Approve', no: 'Reject'
   }
 };
+root.CASES_URL = l => (l === 'fr' ? '/fr' : '') + '/case-studies/';
+root.moreLinks = l => root.TEXTS[l].pages.map(p => `<a href="${p[0]}">${p[1]}</a>`).join('');
+root.caseCard = (c, l) => `<a class="case" href="${root.CASES_URL(l)}${c[1]}/"><span><b>${c[2]}</b><small>${c[3]}</small><em>${root.TEXTS[l].casOpen} <i aria-hidden="true">→</i></em></span><img src="/cas/${c[0]}.svg" alt="" width="520" height="380" loading="lazy"></a>`;
 })(typeof window === 'undefined' ? globalThis : window);
