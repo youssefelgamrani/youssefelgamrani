@@ -1,0 +1,10 @@
+.DS_Store
+.vercel/
+.claude/
+node_modules/
+site/
+
+# Local design archives / prototypes
+astrolabe/
+astrolabe-v1/
+conversation-avant-28dec-soir/

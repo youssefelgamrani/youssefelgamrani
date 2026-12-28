@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portfolio Youssef El Gamrani</title>
+<meta name="claude:search" content="Portfolio in French and English for Youssef El Gamrani, AI engineer, architect and trainer. An example conversation about automating business tasks grows as the visitor scrolls, with Claude, ChatGPT and Gemini: files arrive, the answer cites its sources, a second model takes over, and the visitor approves or rejects the work. Then a career timeline from 2016 to today, three workshops and a Calendly calendar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#debut" data-t="skip">Aller au contenu</a>
+<header class="top" id="top">
+  <a class="name" href="#debut">Youssef El Gamrani</a>
+  <nav id="nav" aria-label="Navigation principale">
+    <a class="desk" href="#moi" data-t="n1">Qui je suis</a>
+    <a class="keep" href="#former" data-t="n2">Formations</a>
+    <a class="lang" id="lang" href="#" hreflang="en" lang="en" data-t="other">EN</a>
+    <a class="go" href="#rdv" data-t="n3">Réserver</a>
+  </nav>
+</header>
+
+<main>
+<div class="opening" id="opening">
+  <div class="stage" id="stage"><i id="wipe"></i>
+    <div class="talk" id="talk">
+      <div data-k="q" class="say-q" data-t="q">Où en est-on dans l’automatisation de nos process ?</div>
+      <div data-k="docs" class="docs"><span class="d1"><small data-t="o1">E-mails</small><b data-t="c1">Clients à relancer</b><i></i><i></i></span><span class="d2"><small data-t="o2">Tableaux</small><b data-t="c2">Devis à recopier</b><i></i><i></i></span><span class="d3"><small data-t="o3">PDF</small><b data-t="c3">Factures à saisir</b><i></i><i></i></span></div>
+      <div data-k="think" class="ia"><em data-t="ai">IA</em><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p></div>
+      <div data-k="a" class="ia"><em data-t="ai">IA</em><p id="ans"></p></div>
+      <div data-k="brands" class="pills brands in"><span><img src="logo-claude.svg" alt="" width="24" height="24">Claude</span><span><img src="logo-chatgpt.svg" alt="" width="24" height="24">ChatGPT</span><span><img src="logo-gemini.svg" alt="" width="24" height="24">Gemini</span></div>
+      <div data-k="src" class="pills in"><span class="k" data-t="o1">E-mails</span><span class="j" data-t="o2">Tableaux</span><span class="g" data-t="o3">PDF</span></div>
+      <div data-k="model" class="pills brands in" id="model"><span><img src="logo-chatgpt.svg" alt="" width="24" height="24">ChatGPT</span><span><img src="logo-gemini.svg" alt="" width="24" height="24">Gemini</span></div>
+      <div data-k="ask" class="ia"><em data-t="ai">IA</em><p data-t="ask">Je prépare les relances de la semaine ?</p></div>
+      <div data-k="ticket" class="ticket in" id="ticket"><small data-t="o1">E-mails</small><b data-t="tk">Relances clients de la semaine</b><span id="state" aria-live="polite">Brouillon</span></div>
+      <div data-k="vote" class="vote in"><button type="button" id="ok" aria-pressed="false" data-t="ok">Valider</button><button type="button" id="no" aria-pressed="false" data-t="no">Refuser</button></div>
+      <div data-k="ex" class="ex in" data-t="ex">Conversation d’exemple</div>
+      <div data-k="crowd" class="crowd" id="crowd" aria-hidden="true"></div>
+    </div>
+  </div>
+  <section class="step hero" id="debut"><div class="txt">
+    <h1><span data-t="a">Je construis votre IA.</span> <span data-t="b">Je forme vos équipes.</span></h1>
+    <p data-t="role">AI Engineer &amp; AI Architect à Casablanca.</p>
+    <div class="acts">
+      <a class="btn" href="#rdv" data-t="book">Réserver 30 min</a>
+      <a class="btn alt" href="#etape-1" data-t="how">Voir comment</a>
+    </div>
+    <p class="hint"><span data-t="scrollHint">Défilez pour voir comment ça marche</span> <span aria-hidden="true">↓</span></p>
+  </div></section>
+  <div id="steps"></div>
+</div>
+
+<section class="me" id="moi">
+  <h2 data-t="me">J’ai construit de grands systèmes. Maintenant, j’y branche l’IA.</h2>
+  <div class="who">
+    <img id="photo" src="portrait.webp" loading="lazy" width="900" height="1092" alt="Portrait de Youssef El Gamrani, souriant, bras croisés">
+    <div>
+      <ol id="path"></ol>
+      <div class="gain">
+        <p data-t="gain">Pour vous : un agent IA branché à vos vrais outils, pas une démo.</p>
+        <a class="btn" href="#rdv" data-t="book">Réserver 30 min</a>
+        <small data-t="langs">Je travaille en français, anglais et arabe.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="train" id="former">
+  <div class="train-head">
+    <h2 data-t="train">Un atelier pour chacun</h2>
+    <p data-t="trainSub">Construit sur vos propres cas, en français, anglais ou darija.</p>
+  </div>
+  <div id="cols"></div>
+</section>
+
+<section class="book" id="rdv">
+  <div class="ask">
+    <form id="form">
+      <p class="say"><label for="want" data-t="s1">Je veux</label> <select id="want"></select> <label for="whom" data-t="s2">pour</label> <select id="whom"></select></p>
+    </form>
+    <p id="plan" aria-live="polite"></p>
+    <small data-t="free">Appel 30 min offert, sans engagement</small>
+  </div>
+  <div class="cal-col">
+    <div class="cal" id="cal">
+      <div id="wait">
+        <span data-t="wait">Le calendrier arrive…</span>
+        <a class="btn sun" id="calendly" target="_blank" rel="noopener" href="https://calendly.com/gamraniyoussef/30min" data-t="out">Ouvrir le calendrier</a>
+      </div>
+    </div>
+    <a class="cal-alt" id="cal-alt" target="_blank" rel="noopener" href="https://calendly.com/gamraniyoussef/30min" data-t="calAlt">Ouvrir Calendly dans un nouvel onglet ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Youssef El Gamrani, Casablanca</span>
+  <a href="https://www.linkedin.com/in/youssef-el-gamrani-464491114/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <span data-t="foot">La conversation est un exemple.</span>
+</footer>
+
+<script defer src="textes.js"></script>
+<script defer src="palette.js"></script>
+<script defer src="page.js"></script>
+</body>
+</html>

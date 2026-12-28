@@ -1,0 +1,42 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "site",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/services/",
+      "destination": "/#former",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#moi",
+      "permanent": true
+    },
+    {
+      "source": "/fr/services/",
+      "destination": "/fr/#former",
+      "permanent": true
+    },
+    {
+      "source": "/fr/about/",
+      "destination": "/fr/#moi",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

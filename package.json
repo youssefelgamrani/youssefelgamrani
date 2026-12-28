@@ -1,0 +1,9 @@
+{
+  "name": "youssefelgamrani",
+  "private": true,
+  "description": "Portfolio de Youssef El Gamrani — AI Engineer, AI Architect & Formateur",
+  "scripts": {
+    "build": "node conversation/construire.js",
+    "preview": "node conversation/construire.js && python3 -m http.server 4175 --directory site"
+  }
+}
