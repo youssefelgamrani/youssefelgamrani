@@ -72,9 +72,10 @@ const play = {
     // les réponses à côté, et le levier qui les corrige ; les trois dernières restent
     const bad = [[4, 13, 19, 26, 31, 37, 42, 46], [8, 22, 35], [1, 16, 40], [11, 29, 33]];
     const draw = () => {
-      const s = l.map(b => +on(b)), r = [].concat(d.a[s.join('')]), t = a.lastElementChild;
+      const s = l.map(b => +on(b)), key = s.join(''), r = [].concat(d.a[key]), t = a.lastElementChild, why = el.querySelector('.lwhy');
       a.firstElementChild.textContent = r[0]; t.hidden = !r[1]; t.textContent = r[1] || ''; t.className = s[0] ? '' : 'no';
       a.classList.toggle('ko', !s[0] && !s[1]);
+      if (why && d.why?.[key]) why.textContent = d.why[key];
       dots.forEach((x, i) => x.classList.toggle('ko', bad.some((g, k) => g.includes(i) && !s[k])));
       el.querySelector('.say-now').textContent = d.say[s[0] + s[1] + s[2]];
     };

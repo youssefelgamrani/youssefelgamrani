@@ -33,10 +33,11 @@ module.exports = {
   </div>`),
 
   leviers: (b, i) => sec(b, i, `<div class="bloc-txt"><h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>
-    <div class="levers">${b.l.map((l, k) => `<button type="button" aria-pressed="false" data-k="${k}"><i aria-hidden="true"></i><b>${esc(l[0])}</b><small>${esc(l[1])}</small></button>`).join('')}</div></div>
+    <div class="levers">${b.l.map((l, k) => `<button type="button" aria-pressed="false" data-k="${k}"><span class="lhead"><i aria-hidden="true"></i><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span>${l[2] ? `<span class="ldesc">${esc(l[2])}</span>` : ''}</button>`).join('')}</div></div>
   <div class="card">
     <p class="bub q">${esc(b.q)}</p>
     <div class="reply"><em>${esc(b.ai)}</em><p class="bub a" aria-live="polite"><span>${esc(b.a['000'])}</span><small hidden></small></p></div>
+    ${b.why ? `<p class="lwhy" aria-live="polite">${esc(b.why['000'])}</p>` : ''}
     <div class="dots48" aria-hidden="true">${'<i></i>'.repeat(48)}</div>
     <ul class="key"><li class="ok"><i></i>${esc(b.good)}</li><li class="ko"><i></i>${esc(b.bad)}</li></ul>
     <p class="say-now" aria-live="polite">${esc(b.say[0])}</p>

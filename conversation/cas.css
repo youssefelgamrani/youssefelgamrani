@@ -73,17 +73,23 @@
 .verdict{font-size:clamp(18px,1.5vw,22px)}.verdict b,.verdict span{display:block}.verdict b{font-weight:800}.verdict span{margin-top:4px}
 
 /* 3. leviers */
-.levers,.checks{display:grid;gap:10px;margin-top:32px}
-.levers button,.checks button{display:flex;align-items:center;gap:16px;min-height:66px;padding:10px 20px;border:2.5px solid currentColor;border-radius:20px;background:none;text-align:left;font-size:19px;font-weight:700;line-height:1.2;transition:background .2s,transform .18s}
-.levers button:hover,.checks button:hover{transform:translateX(6px)}
-.levers b{font-weight:800}.levers small{margin-left:auto;font-size:15px;font-weight:600;text-align:right}
-.levers i{flex:none;width:52px;height:30px;border-radius:99px;border:2.5px solid currentColor;position:relative}
+.levers,.checks{display:grid;gap:12px;margin-top:28px}
+.checks button{display:flex;align-items:center;gap:16px;min-height:66px;padding:10px 20px;border:2.5px solid currentColor;border-radius:20px;background:none;text-align:left;font-size:19px;font-weight:700;line-height:1.2;transition:background .2s,transform .18s}
+.levers button{display:grid;gap:8px;padding:16px 20px;border:2.5px solid currentColor;border-radius:20px;background:rgba(255,255,255,.55);text-align:left;font-size:18px;font-weight:700;line-height:1.22;transition:background .2s,transform .18s,box-shadow .2s}
+.levers button:hover,.checks button:hover{transform:translateX(4px)}
+.levers .lhead{display:flex;align-items:center;gap:12px}
+.levers b{font-weight:800;font-size:19px;flex:1;min-width:0}
+.levers small{flex:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(21,17,74,.1);white-space:nowrap}
+.levers [aria-pressed=true] small{background:var(--ink);color:#fff}
+.levers .ldesc{font-size:15px;font-weight:500;line-height:1.4;color:rgba(21,17,74,.82);padding-left:66px}
+.levers i{flex:none;width:52px;height:30px;border-radius:99px;border:2.5px solid currentColor;position:relative;background:#fff}
 .levers i::after{content:"";position:absolute;left:4px;top:3.5px;width:18px;height:18px;border-radius:50%;background:currentColor;transition:transform .2s}
-.levers [aria-pressed=true]{background:var(--mint)}.levers [aria-pressed=true] i::after{transform:translateX(21px)}
-.reply{display:flex;align-items:flex-end;gap:10px;margin:14px 0 24px;min-height:104px}
+.levers [aria-pressed=true]{background:var(--mint);box-shadow:0 10px 24px rgba(21,17,74,.08)}.levers [aria-pressed=true] i::after{transform:translateX(21px)}
+.reply{display:flex;align-items:flex-end;gap:10px;margin:14px 0 14px;min-height:86px}
 .reply em{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:800;font-size:14px}
 .reply .a{background:#E4F9F4;border-bottom-left-radius:.25em;transition:background .25s}.reply .a.ko{background:#FFD6CC}
 .reply small{display:block;width:fit-content;margin-top:8px;padding:3px 11px;border-radius:99px;background:var(--teal);font-size:15px}.reply small.no{background:var(--ink);color:#fff}.reply small[hidden]{display:none}
+.lwhy{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:var(--cream);font-size:15.5px;font-weight:600;line-height:1.42;color:var(--ink)}
 .dots48{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(6px,.8vw,12px);margin-bottom:16px}
 .dots48 i{aspect-ratio:1;border-radius:50%;background:var(--teal);transition:background .35s,border-radius .35s,transform .35s}
 .dots48 .ko{background:var(--coral);border-radius:3px;transform:rotate(45deg) scale(.78)}
@@ -140,7 +146,8 @@
   .bloc{grid-template-columns:minmax(0,1fr);padding:88px var(--g) 64px;gap:28px;min-height:0}
   .bloc-txt>p{margin-top:14px}
   .checks{margin-top:22px}
-  .levers{margin-top:22px}.levers button,.checks button{min-height:58px;padding:8px 14px;gap:12px;font-size:17px}
-  .levers small{font-size:14px}
+  .levers{margin-top:20px}.checks button{min-height:58px;padding:8px 14px;gap:12px;font-size:17px}
+  .levers button{padding:14px;gap:7px}.levers .lhead{gap:9px}.levers b{font-size:16px}.levers small{font-size:11.5px;padding:3px 8px}.levers .ldesc{padding-left:0;font-size:14px}.levers i{width:44px;height:26px}.levers i::after{width:15px;height:15px;top:3px}.levers [aria-pressed=true] i::after{transform:translateX(17px)}
+  .lwhy{font-size:14.5px;padding:10px 13px}
   .net{height:270px}.model{width:136px;padding:9px 10px;gap:0 7px}.model b{font-size:15px}.model i{margin-top:6px;font-size:12px;padding:4px 8px}
 }
