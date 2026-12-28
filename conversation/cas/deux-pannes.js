@@ -6,7 +6,7 @@ module.exports = {
     slug: 'agent-ia-deux-pannes',
     title: 'Un agent IA en production échoue de deux façons', seo: 'Agent IA en production : 2 pannes à prévoir',
     desc: 'Il ne répond plus. Ou il répond à côté, avec assurance. Coupez un modèle, repérez la réponse fausse et activez les garde-fous vous-même.',
-    lead: 'Je développe un agent IA pour plusieurs équipes d’un grand groupe. Ces derniers mois, il a fallu traiter les deux cas.',
+    lead: 'Je développe un agent IA pour plusieurs équipes d’un grand groupe. Avant de mettre un agent IA en production, je prépare ces deux cas.',
     doors: [['Il ne répond plus.', 'Ça se voit · Voir la simulation →', ''], ['Il répond à côté, avec assurance.', 'Ça peut passer inaperçu · Faire le test →', 'C’est 30 jours.']],
     blocs: [
       { type: 'coupure', bg: 'sky', h: 'Il ne répond plus.', p: 'Si OpenAI tombe en panne, votre agent bascule automatiquement sur Gemini — vos équipes ne sont jamais bloquées.', tip: 'Testez en direct : cliquez sur OpenAI pour simuler une panne →',
@@ -52,7 +52,7 @@ module.exports = {
     slug: 'ai-agent-two-failures',
     title: 'An AI agent in production fails in two ways', seo: 'AI agents in production: 2 failures to plan for',
     desc: 'It stops answering. Or it gets it wrong, with confidence. Cut a model, spot the wrong answer and switch on the safeguards yourself.',
-    lead: 'I am building an AI agent for several teams at a large group. In recent months, both cases had to be dealt with.',
+    lead: 'I am building an AI agent for several teams at a large group. Before putting an AI agent into production, I prepare for both cases.',
     doors: [['It stops answering.', 'You can see it · Try the simulation →', ''], ['It gets it wrong, with confidence.', 'It can go unnoticed · Take the test →', 'It’s 30 days.']],
     blocs: [
       { type: 'coupure', bg: 'sky', h: 'It stops answering.', p: 'If OpenAI goes down, your agent automatically switches to Gemini — your teams never get stuck.', tip: 'Try it live: click OpenAI to simulate an outage →',
