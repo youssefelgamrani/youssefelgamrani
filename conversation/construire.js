@@ -60,7 +60,7 @@ ${jsonld([{ '@type': 'ProfilePage', '@id': SITE + url[l] + '#page', url: SITE + 
   h = h.replace('<p id="ans"></p>', `<p id="ans">${esc(T.ans.replace(/\[\w:([^\]]+)\]/g, '$1'))}</p>`)
     .replace('>Brouillon<', `>${esc(T.st[0])}<`);
   h = h.replace('<div id="steps"></div>', `<div id="steps">${T.steps.map((s, i) => `<section class="step" id="etape-${i + 1}"><div class="txt"><span class="step-tag">${esc(s[1])}</span><h2>${esc(s[2])}</h2><p>${esc(s[3])}</p></div></section>`).join('')}</div>`)
-    .replace('<ol id="path"></ol>', `<ol id="path">${T.path.map(s => `<li><p>${s.slice(0, 3).map(esc).join(', ')}</p><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></li>`).join('')}</ol>`)
+    .replace('<ol id="path"></ol>', `<ol id="path">${T.path.map(s => `<li><p>${s.slice(0, 3).filter(Boolean).map(esc).join(', ')}</p><h3>${esc(s[3])}</h3><p>${esc(s[4])}</p></li>`).join('')}</ol>`)
     .replace('<div id="cards"></div>', `<div id="cards">${T.cases.slice(0, 3).map(c => caseCard(c, l)).join('')}</div>`)
     .replace('id="all" href="/fr/case-studies/"', `id="all" href="${CASES_URL(l)}"${T.cases.length < 2 ? ' hidden' : ''}`)
     .replace('<div id="cols"></div>', `<div id="cols">${T.cols.map(c => `<p>${c.slice(0, 4).map(esc).join('. ')}</p>`).join('')}</div>`)

@@ -21,13 +21,13 @@ root.TEXTS = {
     me: 'J’ai construit de grands systèmes. Maintenant, j’y branche l’IA.', alt: 'Portrait de Youssef El Gamrani, souriant, bras croisés',
     bio: 'Je suis Youssef El Gamrani, AI Engineer et AI Architect à Casablanca. Je conçois des logiciels pour de grandes entreprises depuis 2016. Aujourd’hui, je construis des agents IA et je forme les équipes qui les utilisent.',
     langs: 'Je travaille en français, anglais et arabe.',
-    // [année, entreprise, secteur, titre, ce que ça apporte]
+    // [année, secteur (jamais le nom du client), précision ou vide, titre, ce que ça apporte]
     path: [
-      ['2016', 'TotalEnergies', 'Énergie', 'Appels d’offres et livraisons passent au numérique', 'Mes premières applications métier, du besoin des équipes jusqu’à la mise en service.'],
-      ['2017', 'Attijariwafa bank', 'Banque', 'La banque en ligne et sur mobile', 'Des services indépendants les uns des autres. On en améliore un sans arrêter les autres.'],
-      ['2019', 'Société Générale', 'Banque', 'Un seul accès pour les entreprises clientes', 'Elles se connectent une fois et retrouvent leurs services en ligne.'],
-      ['2020', 'TripAdvisor', 'Voyage', 'Des campagnes qui arrivent jusqu’aux voyageurs', 'Des services qui se parlent en continu pour préparer et publier, avec une équipe internationale.'],
-      ['2023', 'Carrefour', 'Grande distribution', 'Promotions et fidélité', 'Je conçois et je modernise les services derrière les offres et la fidélité.'],
+      ['2016', 'Énergie', '', 'Appels d’offres et livraisons passent au numérique', 'Mes premières applications métier, du besoin des équipes jusqu’à la mise en service.'],
+      ['2017', 'Banque', '', 'La banque en ligne et sur mobile', 'Des services indépendants les uns des autres. On en améliore un sans arrêter les autres.'],
+      ['2019', 'Banque', '', 'Un seul accès pour les entreprises clientes', 'Elles se connectent une fois et retrouvent leurs services en ligne.'],
+      ['2020', 'Voyage', '', 'Des campagnes qui arrivent jusqu’aux voyageurs', 'Des services qui se parlent en continu pour préparer et publier, avec une équipe internationale.'],
+      ['2023', 'Grande distribution', '', 'Promotions et fidélité', 'Je conçois et je modernise les services derrière les offres et la fidélité.'],
       ['Aujourd’hui', 'Agent IA en production', 'Grand groupe', 'Un agent IA que plusieurs équipes utilisent', 'Il retrouve l’information, répond et crée les tickets. Si un fournisseur tombe, un autre prend le relais.']
     ],
     gain: 'Pour vous\u00a0: un agent IA branché à vos vrais outils, pas une démo.',
@@ -108,11 +108,11 @@ root.TEXTS = {
     bio: 'I am Youssef El Gamrani, an AI engineer and AI architect in Casablanca. I have been building software for large companies since 2016. Today I build AI agents and train the teams who use them.',
     langs: 'I work in French, English and Arabic.',
     path: [
-      ['2016', 'TotalEnergies', 'Energy', 'Tenders and deliveries go digital', 'My first business apps, from what the teams needed to going live.'],
-      ['2017', 'Attijariwafa bank', 'Banking', 'Banking online and on mobile', 'Services that stand on their own. You improve one without stopping the others.'],
-      ['2019', 'Société Générale', 'Banking', 'One way in for business clients', 'They sign in once and find their online services.'],
-      ['2020', 'TripAdvisor', 'Travel', 'Campaigns that reach travellers', 'Services that talk to each other all the time to prepare and publish, with an international team.'],
-      ['2023', 'Carrefour', 'Retail', 'Promotions and loyalty', 'I design and modernise the services behind offers and loyalty.'],
+      ['2016', 'Energy', '', 'Tenders and deliveries go digital', 'My first business apps, from what the teams needed to going live.'],
+      ['2017', 'Banking', '', 'Banking online and on mobile', 'Services that stand on their own. You improve one without stopping the others.'],
+      ['2019', 'Banking', '', 'One way in for business clients', 'They sign in once and find their online services.'],
+      ['2020', 'Travel', '', 'Campaigns that reach travellers', 'Services that talk to each other all the time to prepare and publish, with an international team.'],
+      ['2023', 'Retail', '', 'Promotions and loyalty', 'I design and modernise the services behind offers and loyalty.'],
       ['Today', 'AI agent in production', 'Large group', 'An AI agent that several teams use', 'It finds information, answers and creates tickets. If one provider goes down, another takes over.']
     ],
     gain: 'For you: an AI agent plugged into your real tools, not a demo.',
