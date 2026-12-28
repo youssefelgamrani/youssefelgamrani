@@ -76,51 +76,195 @@ const measureSelect = sel => {
   probe.remove();
 };
 
-// Le calendrier s'affiche dans la page. Il n'est chargé qu'à l'approche de la section (voir la page Confidentialité).
-let frame = null, booked = false, calTimer = 0;
-const embed = () => $('calendly').href + '&' + new URLSearchParams({ embed_type: 'Inline', embed_domain: location.hostname || 'www.youssefelgamrani.com' });
-const watchCal = () => {
-  clearTimeout(calTimer);
-  $('cal').classList.remove('ready', 'slow');
-  calTimer = setTimeout(() => { if (!$('cal').classList.contains('ready')) $('cal').classList.add('slow'); }, 5000);
-};
-const noFrame = () => { clearTimeout(calTimer); if (frame) { frame.remove(); frame = null; $('cal').className = 'cal off'; } };
-addEventListener('securitypolicyviolation', e => { if (/calendly/.test(e.blockedURI)) noFrame(); });
-addEventListener('message', e => {
-  if (!frame || e.source !== frame.contentWindow || e.origin !== 'https://calendly.com') return;
-  const h = parseInt(e.data?.payload?.height);
-  if (e.data?.event === 'calendly.page_height' && h > 200) frame.style.height = h + 'px';
-  if (e.data?.event === 'calendly.event_scheduled') { booked = true; $('plan').textContent = T.done; }
-});
-new IntersectionObserver((en, o) => {
-  if (!en[0].isIntersecting) return;
-  o.disconnect();
-  frame = document.createElement('iframe');
-  frame.title = T.cal;
-  frame.onload = () => { clearTimeout(calTimer); $('cal').classList.add('ready'); $('cal').classList.remove('slow'); };
-  frame.onerror = noFrame;
-  $('cal').classList.add('on');
-  watchCal();
-  frame.src = embed();
-  $('cal').append(frame);
-}, { rootMargin: '700px' }).observe($('cal'));
+// ---------- Calendrier natif (sans Calendly) + envoi via /api/book ----------
+const SLOTS = ['09:30', '10:30', '11:30', '14:00', '15:00', '16:00', '17:00', '18:00'];
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Casablanca';
+const pad2 = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
-// Calendly reçoit le choix du visiteur : il apparaît dans le suivi du rendez-vous
-const plan = () => {
-  const w = +$('want').value, k = +$('whom').value;
-  $('plan').textContent = booked ? T.done : T.want[w][1];
-  const href = 'https://calendly.com/gamraniyoussef/' + T.slot + '?' + new URLSearchParams({
-    hide_event_type_details: 1,
-    primary_color: '2b35f0',
-    utm_source: 'site',
-    utm_campaign: ['formation', 'projet-ia', 'audit-ia'][w],
-    utm_content: ['dirigeants', 'equipes', 'developpeurs'][k]
+const nowDate = new Date();
+const today0 = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+const firstOpenDay = () => {
+  const d = new Date(today0);
+  // Propose dès demain si on est déjà après 16h, sinon aujourd'hui si jour ouvré
+  if (nowDate.getHours() >= 16) d.setDate(d.getDate() + 1);
+  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  return d;
+};
+
+let selDate = firstOpenDay();
+let viewY = selDate.getFullYear(), viewM = selDate.getMonth();
+let selTime = '', booked = false, lastBooking = null;
+
+const fmtDay = d => {
+  const wd = (d.getDay() + 6) % 7;
+  return lang === 'en'
+    ? `${T.calDays[wd]}, ${T.calMonths[d.getMonth()]} ${d.getDate()}`
+    : `${T.calDays[wd]} ${d.getDate()} ${T.calMonths[d.getMonth()].toLowerCase()}`;
+};
+
+function renderCal() {
+  $('m-label').textContent = `${T.calMonths[viewM]} ${viewY}`;
+  $('m-prev').setAttribute('aria-label', T.calPrev);
+  $('m-next').setAttribute('aria-label', T.calNext);
+  $('m-prev').disabled = viewY < today0.getFullYear() || (viewY === today0.getFullYear() && viewM <= today0.getMonth());
+  $('bwk').innerHTML = T.calDays.map(d => `<span>${d}</span>`).join('');
+
+  const first = new Date(viewY, viewM, 1);
+  const startOffset = (first.getDay() + 6) % 7; // Monday = 0
+  const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+  let html = '<span class="pad"></span>'.repeat(startOffset);
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(viewY, viewM, day);
+    const dow = d.getDay();
+    const isPast = d < today0;
+    const isWeekend = dow === 0 || dow === 6;
+    const isToday = ymd(d) === ymd(today0);
+    const isTodayLate = isToday && nowDate.getHours() >= 17;
+    const disabled = isPast || isWeekend || isTodayLate;
+    const isSel = ymd(d) === ymd(selDate);
+    html += `<button type="button" data-d="${ymd(d)}" class="${isSel ? 'sel' : ''} ${isToday ? 'today' : ''}" ${disabled ? 'disabled' : ''} aria-pressed="${isSel}">${day}</button>`;
+  }
+  $('bgrid').innerHTML = html;
+
+  $('bday-label').textContent = fmtDay(selDate);
+  $('btz').textContent = `${T.calTz} · ${TZ.replace(/_/g, ' ')}`;
+  const isTodaySel = ymd(selDate) === ymd(today0);
+  const available = SLOTS.filter(s => {
+    if (!isTodaySel) return true;
+    const [hh, mm] = s.split(':').map(Number);
+    return hh * 60 + mm > nowDate.getHours() * 60 + nowDate.getMinutes() + 60;
   });
-  $('calendly').href = href;
-  if ($('cal-alt')) $('cal-alt').href = href;
+  $('bslots').innerHTML = available.map(s => `<button type="button" data-t="${s}">${s}</button>`).join('');
+
+  if (selTime) $('bsum-slot').textContent = `${fmtDay(selDate)} · ${selTime}`;
+  $('f-name').placeholder = T.fNamePh;
+  $('f-email').placeholder = T.fEmailPh;
+  $('f-phone').placeholder = T.fPhonePh;
+  $('f-notes').placeholder = T.fNotesPh;
+}
+
+const showView = id => {
+  ['b-pick', 'b-form', 'b-done'].forEach(v => { $(v).hidden = v !== id; });
+};
+
+$('m-prev').addEventListener('click', () => {
+  viewM -= 1; if (viewM < 0) { viewM = 11; viewY -= 1; }
+  renderCal();
+});
+$('m-next').addEventListener('click', () => {
+  viewM += 1; if (viewM > 11) { viewM = 0; viewY += 1; }
+  renderCal();
+});
+$('bgrid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]');
+  if (!b || b.disabled) return;
+  const [y, m, d] = b.dataset.d.split('-').map(Number);
+  selDate = new Date(y, m - 1, d);
+  renderCal();
+});
+$('bslots').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]');
+  if (!b) return;
+  selTime = b.dataset.t;
+  $('bsum-slot').textContent = `${fmtDay(selDate)} · ${selTime}`;
+  $('b-err').hidden = true;
+  showView('b-form');
+  $('f-name').focus();
+});
+$('b-back').addEventListener('click', () => { showView('b-pick'); });
+$('b-again').addEventListener('click', () => {
+  booked = false; selTime = '';
+  $('b-form').reset();
+  plan();
+  showView('b-pick');
+});
+
+function downloadIcs(b) {
+  const start = new Date(b.startIso);
+  const end = new Date(start.getTime() + 30 * 60 * 1000);
+  const stamp = d => d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + '00Z';
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Youssef El Gamrani//Portfolio//FR',
+    'BEGIN:VEVENT',
+    `UID:rdv-${Date.now()}@youssefelgamrani.com`,
+    `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(start)}`,
+    `DTEND:${stamp(end)}`,
+    `SUMMARY:Appel IA 30 min — Youssef El Gamrani`,
+    `DESCRIPTION:${b.want} (${b.whom}) — ${b.name} (${b.phone})`,
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `rdv-youssef-${b.date}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('b-ics').addEventListener('click', () => { if (lastBooking) downloadIcs(lastBooking); });
+
+$('b-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('b-err');
+  err.hidden = true;
+  const name = $('f-name').value.trim();
+  const email = $('f-email').value.trim();
+  const phone = $('f-phone').value.trim();
+  const notes = $('f-notes').value.trim();
+  const website = $('f-web').value;
+
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.replace(/\D/g, '').length < 6) {
+    err.textContent = T.fErrFill;
+    err.hidden = false;
+    return;
+  }
+
+  const w = +$('want').value, k = +$('whom').value;
+  const [hh, mm] = selTime.split(':').map(Number);
+  const startLocal = new Date(selDate.getFullYear(), selDate.getMonth(), selDate.getDate(), hh, mm);
+  const payload = {
+    name, email, phone, notes, website,
+    date: ymd(selDate),
+    time: selTime,
+    dateLabel: fmtDay(selDate),
+    startIso: startLocal.toISOString(),
+    tz: TZ,
+    want: T.want[w][0],
+    whom: T.whom[k],
+    lang
+  };
+
+  const btn = $('b-submit');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = T.fSending;
+  try {
+    const res = await fetch('/api/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || 'failed');
+    booked = true;
+    lastBooking = payload;
+    $('plan').textContent = T.done;
+    $('bdone-box').innerHTML = `<strong>${payload.dateLabel} · ${payload.time} (${TZ.replace(/_/g, ' ')})</strong><span>${payload.want} · ${payload.whom}</span><span>${name} · ${email} · ${phone}</span>`;
+    showView('b-done');
+  } catch {
+    err.textContent = T.fErrSend;
+    err.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.querySelector('span').textContent = T.fSubmit;
+  }
+});
+
+const plan = () => {
+  const w = +$('want').value;
+  $('plan').textContent = booked ? T.done : T.want[w][1];
   measureSelect($('want'));
   measureSelect($('whom'));
-  if (frame && !booked) { watchCal(); frame.src = embed(); }
 };
 $('form').addEventListener('change', plan);
 $('form').addEventListener('submit', e => e.preventDefault());
@@ -158,7 +302,7 @@ function speak(l) {
     [...h.children].forEach((e, k) => { e.textContent = s[k]; });
     d.children[0].textContent = s[3]; d.children[1].textContent = s[4];
   });
-  if (frame) frame.title = T.cal;
+  renderCal();
 
   T.cols.forEach((c, i) => {
     const btn = $('cols').children[i];

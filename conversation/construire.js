@@ -8,13 +8,13 @@ const LK = 'https://www.linkedin.com/in/youssef-el-gamrani-464491114/';
 
 const NOTICE = {
   fr: { t: 'Confidentialité', back: 'Retour au site', p: [
-    ['Ce site ne vous demande rien', 'Il n’a pas de formulaire de contact, pas de compte, pas de mesure d’audience, et ne dépose lui-même aucun cookie.'],
-    ['Quand vous réservez', 'Le calendrier affiché en bas de page vient de Calendly. Il se charge quand vous approchez de cette section. Calendly reçoit alors votre adresse IP et peut déposer ses cookies. Le sujet et le public que vous avez choisis lui sont transmis, pour préparer l’appel. Calendly traite vos coordonnées selon sa propre politique.'],
+    ['Aucun traceur', 'Ce site n’utilise pas de cookie publicitaire ni de mesure d’audience.'],
+    ['Quand vous réservez un appel', 'Votre nom, email, téléphone, message et le créneau choisi sont envoyés uniquement pour confirmer et préparer notre échange. Ils ne sont jamais revendus ni utilisés pour de la prospection.'],
     ['Les polices', 'Elles viennent de Google Fonts, qui reçoit votre adresse IP au moment du chargement.'],
     ['Une question ?', 'Écrivez à Youssef El Gamrani sur LinkedIn.']] },
   en: { t: 'Privacy', back: 'Back to the site', p: [
-    ['This site asks you for nothing', 'It has no contact form, no account, no audience tracking, and sets no cookies of its own.'],
-    ['When you book', 'The calendar at the bottom of the page comes from Calendly. It loads when you get close to that section. Calendly then receives your IP address and may set its cookies. The topic and audience you picked are passed on to it, to prepare the call. Calendly handles your details under its own policy.'],
+    ['No trackers', 'This site uses no advertising cookies and no audience tracking.'],
+    ['When you book a call', 'Your name, email, phone number, optional note and chosen slot are used solely to confirm and prepare our call. They are never sold or shared for marketing.'],
     ['Fonts', 'They come from Google Fonts, which receives your IP address when the page loads.'],
     ['A question?', 'Message Youssef El Gamrani on LinkedIn.']] }
 };
@@ -69,24 +69,6 @@ ${N.p.map(([a, b]) => `<h2>${esc(a)}</h2><p>${esc(b).replace('LinkedIn', `<a hre
 for (const f of ['style.css', 'textes.js', 'palette.js', 'page.js', 'portrait.webp', 'logo-claude.svg', 'logo-chatgpt.svg', 'logo-gemini.svg', 'partage-fr.jpg', 'partage-en.jpg', 'icone.svg']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/fr/', '/privacy/', '/fr/privacy/'].map(u => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-// anciennes pages du site : format Cloudflare Pages + Vercel
+// anciennes pages du site : format Cloudflare Pages
 put('_redirects', ['/services', '/about'].flatMap(p => ['', '/'].flatMap(s => [`${p}${s} /#${p === '/about' ? 'moi' : 'former'} 301`, `/fr${p}${s} /fr/#${p === '/about' ? 'moi' : 'former'} 301`])).join('\n') + '\n');
-put('vercel.json', JSON.stringify({
-  trailingSlash: true,
-  redirects: [
-    { source: '/services/', destination: '/#former', permanent: true },
-    { source: '/about/', destination: '/#moi', permanent: true },
-    { source: '/fr/services/', destination: '/fr/#former', permanent: true },
-    { source: '/fr/about/', destination: '/fr/#moi', permanent: true }
-  ],
-  headers: [
-    {
-      source: '/(.*)',
-      headers: [
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }
-      ]
-    }
-  ]
-}, null, 2) + '\n');
 console.log('site fabriqué dans', OUT);

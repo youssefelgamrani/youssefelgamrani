@@ -83,14 +83,56 @@
     <p id="plan" aria-live="polite"></p>
     <small data-t="free">Appel 30 min offert, sans engagement</small>
   </div>
-  <div class="cal-col">
-    <div class="cal" id="cal">
-      <div id="wait">
-        <span data-t="wait">Le calendrier arrive…</span>
-        <a class="btn sun" id="calendly" target="_blank" rel="noopener" href="https://calendly.com/gamraniyoussef/30min" data-t="out">Ouvrir le calendrier</a>
+  <div class="bcard" id="bcard">
+    <div class="bview" id="b-pick">
+      <div class="bhead">
+        <span class="bstep" data-t="calStep1">1. Choisissez un jour et une heure</span>
+        <div class="bnav">
+          <button type="button" id="m-prev" aria-label="Mois précédent">←</button>
+          <strong id="m-label"></strong>
+          <button type="button" id="m-next" aria-label="Mois suivant">→</button>
+        </div>
+      </div>
+      <div class="bwk" id="bwk" aria-hidden="true"></div>
+      <div class="bgrid" id="bgrid" role="grid"></div>
+      <div class="bslots-wrap">
+        <div class="bslots-top">
+          <strong id="bday-label"></strong>
+          <span class="btz" id="btz"></span>
+        </div>
+        <div class="bslots" id="bslots"></div>
       </div>
     </div>
-    <a class="cal-alt" id="cal-alt" target="_blank" rel="noopener" href="https://calendly.com/gamraniyoussef/30min" data-t="calAlt">Ouvrir Calendly dans un nouvel onglet ↗</a>
+
+    <form class="bview" id="b-form" hidden novalidate>
+      <div class="bhead">
+        <span class="bstep" data-t="calStep2">2. Vos coordonnées</span>
+      </div>
+      <div class="bsummary">
+        <strong id="bsum-slot"></strong>
+        <button type="button" id="b-back" data-t="calChange">Modifier</button>
+      </div>
+      <div class="bfields">
+        <label><span data-t="fName">Nom complet</span><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="ex. Karim Benali"></label>
+        <label><span data-t="fEmail">Email professionnel</span><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="karim@entreprise.com"></label>
+        <label><span data-t="fPhone">Téléphone / WhatsApp</span><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+212 6 00 00 00 00"></label>
+        <label><span data-t="fNotes">Votre contexte (optionnel)</span><textarea id="f-notes" name="notes" rows="2" placeholder="Équipe, outil, objectif…"></textarea></label>
+        <input type="text" id="f-web" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <p class="berr" id="b-err" role="alert" hidden></p>
+      <button type="submit" class="btn bsubmit" id="b-submit"><span data-t="fSubmit">Confirmer le rendez-vous</span><span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="bview bdone" id="b-done" hidden>
+      <div class="bcheck" aria-hidden="true">✓</div>
+      <h3 data-t="okTitle">Demande envoyée !</h3>
+      <p data-t="okDesc">J’ai bien reçu votre créneau et vos coordonnées. Je vous confirme le lien de visio très vite par email ou téléphone.</p>
+      <div class="bdone-box" id="bdone-box"></div>
+      <div class="bdone-acts">
+        <button type="button" class="btn bsubmit" id="b-ics" data-t="okIcs">Ajouter à mon agenda (.ics)</button>
+        <button type="button" class="b-again" id="b-again" data-t="okAgain">Choisir un autre créneau</button>
+      </div>
+    </div>
   </div>
 </section>
 </main>
