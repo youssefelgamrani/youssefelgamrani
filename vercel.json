@@ -3,14 +3,14 @@
   "outputDirectory": "site",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "youssefelgamrani.vercel.app"
         }
       ],
-      "destination": "https://www.youssefelgamrani.com/:path*",
+      "destination": "https://www.youssefelgamrani.com/$1",
       "permanent": true
     },
     {
