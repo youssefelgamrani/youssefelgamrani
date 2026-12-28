@@ -2,7 +2,7 @@
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const FG = { cobalt: '#fff' };
 const sec = (b, i, inner) => `<section class="bloc ${b.type}" id="partie-${i + 1}" data-i="${i}" style="--bg:var(--${b.bg});--on:${FG[b.bg] || 'var(--ink)'}">${inner}</section>`;
-const head = (b, extra = '') => `<div class="bloc-txt"><h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>${extra}</div>`;
+const head = (b, extra = '') => `<div class="bloc-txt"><h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>${b.tip ? `<p class="tip">${esc(b.tip)}</p>` : ''}${extra}</div>`;
 
 const faq = (l, go = () => '') => `<div class="faq">${l.map((x, k) => `<details${k ? '' : ' open'}><summary><h3>${esc(x[0])}</h3></summary><p>${esc(x[1])}${x[2] ? ` <a href="${go(x[2])}">${esc(x[3])}</a>` : ''}</p></details>`).join('')}</div>`;
 
@@ -10,7 +10,7 @@ module.exports = {
   esc,
   faq: (b, i, go) => sec(b, i, `<div class="bloc-txt"><h2>${esc(b.h)}</h2></div>${faq(b.l, typeof go === 'function' ? go : undefined)}`),
 
-  coupure: (b, i) => sec(b, i, head(b, `<p class="tip">${esc(b.tip)}</p>`) + `
+  coupure: (b, i) => sec(b, i, head(b) + `
   <div class="card">
     <div class="net">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 50H44"/><path data-m="0" d="M44 50 80 22"/><path data-m="1" d="M44 50 80 78"/></svg>
@@ -32,8 +32,8 @@ module.exports = {
     <small class="ex">${esc(b.ex)}</small>
   </div>`),
 
-  leviers: (b, i) => sec(b, i, `<div class="bloc-txt"><h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>
-    <div class="levers">${b.l.map((l, k) => `<button type="button" aria-pressed="false" data-k="${k}"><span class="lhead"><i aria-hidden="true"></i><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span>${l[2] ? `<span class="ldesc">${esc(l[2])}</span>` : ''}</button>`).join('')}</div></div>
+  leviers: (b, i) => sec(b, i, head(b, `
+    <div class="levers">${b.l.map((l, k) => `<button type="button" aria-pressed="false" data-k="${k}"><span class="lhead"><i aria-hidden="true"></i><b>${esc(l[0])}</b><small>${esc(l[1])}</small></span>${l[2] ? `<span class="ldesc">${esc(l[2])}</span>` : ''}</button>`).join('')}</div>`) + `
   <div class="card">
     <p class="bub q">${esc(b.q)}</p>
     <div class="reply"><em>${esc(b.ai)}</em><p class="bub a" aria-live="polite"><span>${esc(b.a['000'])}</span><small hidden></small></p></div>
@@ -44,8 +44,8 @@ module.exports = {
     <small class="ex">${esc(b.note)}</small>
   </div>`),
 
-  bilan: (b, i, l) => sec(b, i, `<div class="bloc-txt"><h2>${esc(b.h)}</h2><p>${esc(b.p)}</p>
-    <div class="checks">${b.l.map((x, k) => `<button type="button" aria-pressed="false" data-k="${k}"><i aria-hidden="true"></i>${esc(x)}</button>`).join('')}</div></div>
+  bilan: (b, i, l) => sec(b, i, head(b, `
+    <div class="checks">${b.l.map((x, k) => `<button type="button" aria-pressed="false" data-k="${k}"><i aria-hidden="true"></i>${esc(x)}</button>`).join('')}</div>`) + `
   <div class="score">
     <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true">${[0, 1, 2, 3].map(k => `<circle data-k="${k}" cx="100" cy="100" r="82" pathLength="100" stroke-dasharray="21 79" transform="rotate(${k * 90 - 83} 100 100)"/>`).join('')}</svg><p><b>0</b><span>${esc(b.of)}</span></p></div>
     <p class="say-now" aria-live="polite">${esc(b.say[0])}</p>
