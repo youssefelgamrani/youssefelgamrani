@@ -9,16 +9,26 @@ const LK = 'https://www.linkedin.com/in/youssef-el-gamrani-464491114/';
 
 const NOTICE = {
   fr: { t: 'Confidentialité', back: 'Retour au site', p: [
-    ['Aucun traceur', 'Ce site n’utilise pas de cookie publicitaire ni de mesure d’audience.'],
+    ['Mesure d’audience sans cookie', 'Ce site utilise Vercel Web Analytics pour mesurer les visites de façon agrégée, sans cookie publicitaire ni suivi individuel.'],
     ['Quand vous réservez un appel', 'Votre nom, email, téléphone, message et le créneau choisi sont envoyés uniquement pour confirmer et préparer notre échange. Ils ne sont jamais revendus ni utilisés pour de la prospection.'],
     ['Les polices', 'Elles viennent de Google Fonts, qui reçoit votre adresse IP au moment du chargement.'],
     ['Une question ?', 'Écrivez à Youssef El Gamrani sur LinkedIn.']] },
   en: { t: 'Privacy', back: 'Back to the site', p: [
-    ['No trackers', 'This site uses no advertising cookies and no audience tracking.'],
+    ['Cookieless analytics', 'This site uses Vercel Web Analytics for aggregated page-view counts, with no advertising cookies and no individual tracking.'],
     ['When you book a call', 'Your name, email, phone number, optional note and chosen slot are used solely to confirm and prepare our call. They are never sold or shared for marketing.'],
     ['Fonts', 'They come from Google Fonts, which receives your IP address when the page loads.'],
     ['A question?', 'Message Youssef El Gamrani on LinkedIn.']] }
 };
+// Vercel Web Analytics sans bundler : lit la config v2 si Vercel l'injecte au build, sinon /_vercel/insights/script.js
+const VA = (() => {
+  let c = {};
+  try { c = JSON.parse(process.env.VERCEL_OBSERVABILITY_CLIENT_CONFIG || '{}').analytics || {}; } catch {}
+  const mk = u => (u.startsWith('/') || /^https?:\/\//.test(u) ? u : '/' + u);
+  const s = c.scriptSrc ? mk(c.scriptSrc) : '/_vercel/insights/script.js';
+  const a = [['view-endpoint', c.viewEndpoint], ['event-endpoint', c.eventEndpoint], ['session-endpoint', c.sessionEndpoint]]
+    .filter(([, v]) => v).map(([k, v]) => ` data-${k}="${esc(mk(v))}"`).join('');
+  return `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="${esc(s)}"${a}></script>`;
+})();
 const url = { en: '/', fr: '/fr/' }, priv = { en: '/privacy/', fr: '/fr/privacy/' };
 const alt = m => `<link rel="alternate" hreflang="en" href="${SITE}${m.en}">\n<link rel="alternate" hreflang="fr" href="${SITE}${m.fr}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${m.en}">`;
 const ME = SITE + '/#youssef', WEB = SITE + '/#site', me = { '@id': ME };
@@ -68,7 +78,8 @@ ${jsonld([{ '@type': 'ProfilePage', '@id': SITE + url[l] + '#page', url: SITE + 
     .replace(/id="lang" href="#" hreflang="en" lang="en"/, `id="lang" data-site="1" href="${url[o]}" hreflang="${o}" lang="${o}"`)
     .replace(/(data-p="(\d)" href=")[^"]*/g, (m, a, k) => a + T.pages[k][0])
     .replace('<span id="more"></span>', `<span id="more">${moreLinks(l)}</span>`)
-    .replace('</footer>', `<a id="priv" href="${priv[l]}">${NOTICE[l].t}</a></footer>`);
+    .replace('</footer>', `<a id="priv" href="${priv[l]}">${NOTICE[l].t}</a></footer>`)
+    .replace('</body>', `${VA}\n</body>`);
   if (!h.includes('data-site')) throw Error('lien de langue introuvable');
   put(url[l] + 'index.html', abs(h));
 
@@ -82,7 +93,7 @@ ${alt(priv)}
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
 <body class="notice"><main><a href="${url[l]}">${N.back}</a><h1>${N.t}</h1>
 ${N.p.map(([a, b]) => `<h2>${esc(a)}</h2><p>${esc(b).replace('LinkedIn', `<a href="${LK}">LinkedIn</a>`)}</p>`).join('\n')}
-</main></body></html>`);
+</main>${VA}</body></html>`);
 }
 // ---------- case studies : une page par cas et par langue, plus la liste ----------
 const UI = {
@@ -120,7 +131,7 @@ ${jsonld([...ld, person(l), web])}
 <body class="cas"><a class="skip" href="#debut">${esc(T.skip)}</a>
 <header class="top" id="top"><a class="name" href="${home}">Youssef El Gamrani</a><nav aria-label="${esc(T.nav)}"><a class="desk" href="${home}#moi">${esc(T.n1)}</a><a class="desk" href="${CASES_URL(l)}">${UI[l].list}</a><a class="keep" href="${home}#former">${esc(T.n2)}</a><a class="lang" href="${m[o]}" hreflang="${o}" lang="${o}" aria-label="${esc(T.otherName)}">${T.other}</a><a class="go" href="${home}#rdv">${esc(T.n3)}</a></nav></header>
 <main>${body}</main>
-<footer data-bar><span id="more">${moreLinks(l)}</span><span>Youssef El Gamrani, Casablanca</span><a href="${LK}" target="_blank" rel="noopener">LinkedIn ↗</a>${foot ? `<span>${esc(foot)}</span>` : ''}<a href="${priv[l]}">${NOTICE[l].t}</a></footer>${tail}
+<footer data-bar><span id="more">${moreLinks(l)}</span><span>Youssef El Gamrani, Casablanca</span><a href="${LK}" target="_blank" rel="noopener">LinkedIn ↗</a>${foot ? `<span>${esc(foot)}</span>` : ''}<a href="${priv[l]}">${NOTICE[l].t}</a></footer>${tail}${VA}
 </body></html>`);
 };
 // pas de « ? » ou de « : » seul en début de ligne en français
